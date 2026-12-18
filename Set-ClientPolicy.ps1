@@ -1,5 +1,4 @@
 
-
 # ==========================================
 # CyberOps Decentralized Policy Framework
 # Member 3 - Question 3
@@ -10,11 +9,11 @@ Write-Host "Starting CyberOps Policy Engine..." -ForegroundColor Cyan
 # 1. CORPORATE WALLPAPER
 
 $Folder = "$env:ProgramData\CyberOps"
-$WallpaperPath = "$Folder\wallpaper.jpg"
+$WallpaperPath = "$Folder\images.jpeg"
 
 New-Item -ItemType Directory -Path $Folder -Force | Out-Null
 
-$WallpaperURL = "https://raw.githubusercontent.com/Wania-Nasir/CyberOps-Policy-Framework/main/wallpaper.jpg"
+$WallpaperURL = "https://raw.githubusercontent.com/Wania-Nasir/CyberOps-Policy-Framework/main/images.jpeg"
 
 try {
     Invoke-WebRequest -Uri $WallpaperURL -OutFile $WallpaperPath -ErrorAction Stop
@@ -25,6 +24,7 @@ try {
     Add-Type @"
 using System;
 using System.Runtime.InteropServices;
+
 public class Wallpaper {
     [DllImport("user32.dll", CharSet = CharSet.Auto)]
     public static extern int SystemParametersInfo(
@@ -38,7 +38,8 @@ public class Wallpaper {
     Write-Host "Wallpaper applied successfully." -ForegroundColor Green
 }
 catch {
-    Write-Host "Wallpaper download failed. Check GitHub image." -ForegroundColor Red
+    Write-Host "Wallpaper download failed. Check GitHub image URL." -ForegroundColor Red
+    Write-Host $_.Exception.Message
 }
 
 # 2. CREATE LOCAL USER ACCOUNT
@@ -60,15 +61,15 @@ else {
     Write-Host "LabAdmin already exists." -ForegroundColor Yellow
 }
 
-# Assign local Users group
+# Assign LabAdmin to local Users group
 
 $GroupMembers = Get-LocalGroupMember -Group "Users"
 
-if (-not ($GroupMembers | Where-Object {$_.Name -like "*\LabAdmin"})) {
+if (-not ($GroupMembers | Where-Object { $_.Name -like "*\LabAdmin" })) {
     Add-LocalGroupMember -Group "Users" -Member $UserName
 }
 
-Write-Host "Local group assignment completed."
+Write-Host "Local group assignment completed." -ForegroundColor Green
 
 # 3. ENFORCE LOCAL ACCOUNT POLICIES
 
